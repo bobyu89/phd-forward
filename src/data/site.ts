@@ -30,7 +30,7 @@ export interface Resource {
 export interface Speaker {
   name: string;
   title: string;
-  /** 主講／協助 */
+  /** 角色，例如「製作」 */
   role: string;
   org?: string;
   /** 名字下面的一句話 */
@@ -45,40 +45,20 @@ export interface Speaker {
 }
 
 export const site = {
-  name: "博士生涯超前部署",
-  tagline: "用 AI 來幫助你掌握人生跟課業",
+  name: "Bob 的學習檔案庫",
+  tagline: "研究工具，一次學會一個",
   description:
-    "給博士生的 AI 研究工作法：從找研究問題、讀文獻、做分析到寫論文，學會和 AI 一起工作，同時守住研究誠信。",
-  // 課程資訊：只放我們自己這堂課（座談會的報名、對象、收費與其他場次不屬於本站範圍）
-  course: {
-    title: "博士生必備 AI 利器",
-    date: "115 年 11 月 6 日（五）",
-    time: "13:10–14:00",
-    place: "視訊進行",
-    speaker: "宋建美助理教授",
-    occasion: "國際護理榮譽學會中華民國分會「博士生涯超前部署」座談會",
-  },
-  // 講者介紹內容來自「博士生必備AI利器.pptx」第 2、3 頁（2026-11-02）
+    "我做的研究工具教材：Claude、Codex、Zotero、Obsidian、Notion，每個工具一支兩分鐘影片加一份簡報，照著做就能上手。",
+  /** 想上完整的課：連到學習森林 */
+  forest: { label: "Bob 的學習森林", href: "https://bobyu89.github.io/personal-website/" },
+  /** 這批教材的來歷（顯示在首頁「關於這個檔案庫」） */
+  origin:
+    "這批教材最早是為 2026 年 11 月 6 日國際護理榮譽學會中華民國分會「博士生涯超前部署」座談會製作（宋建美助理教授主講），之後整理成我的學習檔案庫，持續更新。",
   speakers: [
     {
-      name: "宋建美",
-      title: "助理教授",
-      role: "主講",
-      org: "國防醫學大學護理學院　·　國際護理榮譽學會中華民國分會秘書長",
-      tagline: "從臨床帶領，到研究陪伴。",
-      stat: { value: "32+", label: "逾 32 年臨床與護理管理經驗" },
-      groups: [
-        { label: "臨床與管理", items: ["曾任護理部副主任、督導長、護理長、護理之家機構負責人", "內科專科護理師與急重症照護經驗"] },
-        { label: "教學與研究", items: ["臺北醫學大學護理學系 博士", "專科護理師教育、臨床推理與護理創新"] },
-        { label: "善用 Notion", items: ["研究室管理", "研究生論文進度", "研究計畫管理與回報"] },
-      ],
-      quote: "善用管理工具，讓研究進度看得見、指導歷程有累積。",
-      link: { label: "個人網頁：護理創新及專科訓練研究室", href: "https://labsite-sites.shiftguard-navicare.workers.dev/sung-lab-website/" },
-    },
-    {
       name: "游明勳",
-      title: "碩士生",
-      role: "協助",
+      title: "Bob",
+      role: "製作",
       org: "國防醫學大學護理學院",
       tagline: "AI 學習歷程",
       groups: [
@@ -200,7 +180,7 @@ export const resources: Resource[] = [
     kind: "影片",
     description: "安裝、Chrome 外掛一鍵存文獻、資料夾與標籤、PDF 畫重點、一鍵產生 APA。",
     href: "decks/zotero-starter/video-ep1.mp4",
-    meta: "1 分 28 秒",
+    meta: "1 分 26 秒",
     external: true,
   },
   {
@@ -209,7 +189,7 @@ export const resources: Resource[] = [
     kind: "影片",
     description: "在 Word 插入引用、自動產生文末參考文獻，一鍵把 APA 換成 AMA。",
     href: "decks/zotero-starter/video-ep2.mp4",
-    meta: "1 分 04 秒",
+    meta: "1 分 00 秒",
     external: true,
   },
   {

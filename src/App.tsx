@@ -25,7 +25,8 @@ function parseHash(hash: string): { route: Route; anchor?: string } | null {
   if (h === "schedule") return { route: { page: "home" }, anchor: "shelf" }; // 舊的時程表連結改到教材書架
   if (h === "/topics" || h === "topics") return { route: { page: "topics" } };
   if (h === "/links" || h === "links") return { route: { page: "links" } };
-  if (h === "/speakers" || h === "speakers") return { route: { page: "speakers" } };
+  if (h === "/about" || h === "/speakers" || h === "speakers") return { route: { page: "speakers" } };
+  if (h === "course" || h === "about") return { route: { page: "home" }, anchor: "about" };
   const m = h.match(/^\/topics\/(.+)$/);
   if (m) {
     const t = topics.find((x) => topicSlug(x.id) === decodeURIComponent(m[1]));
@@ -59,7 +60,7 @@ const NAV: { label: string; href: string; page: Page }[] = [
   { label: "首頁", href: "#/", page: "home" },
   { label: "系列主題", href: "#/topics", page: "topics" },
   { label: "學習連結", href: "#/links", page: "links" },
-  { label: "講者", href: "#/speakers", page: "speakers" },
+  { label: "關於我", href: "#/about", page: "speakers" },
 ];
 
 const PAGE_TITLES: Record<Page, string> = {
@@ -67,7 +68,7 @@ const PAGE_TITLES: Record<Page, string> = {
   topics: "系列主題",
   topic: "系列主題",
   links: "學習連結",
-  speakers: "講者",
+  speakers: "關於我",
 };
 
 function ArrowIcon({ className = "" }: { className?: string }) {
@@ -162,12 +163,12 @@ function Hero() {
           </a>
         </div>
         <p className="animate-fade-rise-delay-2 mt-10 flex flex-wrap gap-x-5 gap-y-2 text-lg text-[#3F3F3F] sm:text-xl">
-          {site.speakers.map((s, i) => (
-            <span key={s.name} className="whitespace-nowrap">
-              {i > 0 && <span className="mr-5 hidden text-[#BDBAB3] sm:inline" aria-hidden="true">/</span>}
-              {s.role}　<span className="text-[#000000]">{s.name}</span> {s.title}
-            </span>
-          ))}
+          <span className="whitespace-nowrap">
+            想上完整的課？到{" "}
+            <a href={site.forest.href} className="text-[#000000] underline decoration-[#BDBAB3] underline-offset-[6px] hover:decoration-[#000000]">
+              {site.forest.label}
+            </a>
+          </span>
         </p>
       </div>
       <div className="animate-fade-rise-delay lg:col-span-6">
@@ -189,30 +190,24 @@ function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-function CourseInfo() {
-  const c = site.course;
-  const rows: [string, string][] = [
-    ["日期", c.date],
-    ["時間", c.time],
-    ["形式", c.place],
-    ["主講", c.speaker],
-  ];
+function AboutArchive() {
   return (
-    <section id="course" aria-labelledby="course-title" className="reveal mx-auto max-w-7xl scroll-mt-6 px-5 pt-20 sm:px-8 sm:pt-32">
+    <section id="about" aria-labelledby="about-title" className="reveal mx-auto max-w-7xl scroll-mt-6 px-5 pt-20 sm:px-8 sm:pt-32">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
         <div>
-          <SectionTitle id="course-title">課程資訊</SectionTitle>
-          <p className="mt-6 font-display text-3xl text-[#000000] sm:text-4xl">{c.title}</p>
-          <p className="mt-4 text-sm leading-relaxed text-pretty text-[#6F6F6F]">{c.occasion}</p>
+          <SectionTitle id="about-title">關於這個檔案庫</SectionTitle>
+          <p className="mt-6 font-display text-3xl text-[#000000] sm:text-4xl">{site.tagline}</p>
         </div>
-        <dl className="border-b border-line">
-          {rows.map(([k, v]) => (
-            <div key={k} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-6">
-              <dt className="text-sm text-[#6F6F6F] sm:pt-1">{k}</dt>
-              <dd className="text-lg leading-relaxed text-pretty text-[#000000]">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="border-y border-line py-6">
+          <p className="text-lg leading-relaxed text-pretty text-[#000000]">
+            這裡是工具的「新手上路」：一個工具一支短片、一份簡報。想把工具串成完整的研究流程，到{" "}
+            <a href={site.forest.href} className="underline decoration-[#BDBAB3] underline-offset-[6px] hover:decoration-[#000000]">
+              {site.forest.label}
+            </a>
+            {" "}上完整的課。
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-pretty text-[#6F6F6F]">{site.origin}</p>
+        </div>
       </div>
     </section>
   );
@@ -456,7 +451,7 @@ function TopicPage({ id }: { id: TopicId }) {
 function SpeakersPage() {
   return (
     <section aria-labelledby="speakers-title" className="mx-auto max-w-7xl px-5 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-28">
-      <PageHead id="speakers-title" title="講者" />
+      <PageHead id="speakers-title" title="關於我" />
       <ul className="border-b border-line">
         {site.speakers.map((s) => (
           <li
@@ -642,7 +637,7 @@ export default function App() {
       <main id="main">
         {route.page === "home" && (
           <>
-            <CourseInfo />
+            <AboutArchive />
             <Film />
             <ShelfSection />
           </>
