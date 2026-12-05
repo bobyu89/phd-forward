@@ -1,4 +1,4 @@
-# 博士生涯超前部署｜官方網站
+# Bob 的學習檔案庫
 
 React + Vite + Tailwind CSS + TypeScript。
 
@@ -30,7 +30,7 @@ npm run build    # 產出 dist/，整個資料夾可以直接上傳到任何靜�
 
 ## 其他文字
 
-標語、介紹文字、講者名單、開場影片都在 `src/data/site.ts` 的 `site` 物件裡。
+標語、介紹文字、來歷說明、關於我、開場影片都在 `src/data/site.ts` 的 `site` 物件裡。
 
 ## 部署（GitHub Pages）
 
